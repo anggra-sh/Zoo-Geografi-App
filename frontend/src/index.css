@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+@layer base {
+    :root {
+        /* Nature-inspired color palette for zoogeography education */
+        --background: 42 35% 97%;
+        --foreground: 155 20% 15%;
+        
+        /* Primary - Forest Green */
+        --primary: 155 55% 35%;
+        --primary-foreground: 0 0% 100%;
+        --primary-light: 155 45% 50%;
+        
+        /* Secondary - Earth Brown */
+        --secondary: 25 35% 45%;
+        --secondary-foreground: 0 0% 100%;
+        
+        /* Accent - Tropical Teal */
+        --accent: 175 50% 45%;
+        --accent-foreground: 0 0% 100%;
+        
+        /* Regional colors */
+        --oriental: 30 80% 50%;
+        --oriental-light: 30 70% 92%;
+        --australis: 200 60% 50%;
+        --australis-light: 200 50% 92%;
+        --wallacea: 340 65% 50%;
+        --wallacea-light: 340 55% 92%;
+        
+        /* Muted tones */
+        --muted: 42 20% 88%;
+        --muted-foreground: 155 10% 40%;
+        
+        /* Card & UI elements */
+        --card: 0 0% 100%;
+        --card-foreground: 155 20% 15%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 155 20% 15%;
+        
+        /* Borders & inputs */
+        --border: 42 20% 85%;
+        --input: 42 20% 85%;
+        --ring: 155 55% 35%;
+        
+        /* Destructive */
+        --destructive: 0 70% 50%;
+        --destructive-foreground: 0 0% 100%;
+        
+        /* Success */
+        --success: 145 65% 45%;
+        --success-foreground: 0 0% 100%;
+        
+        /* Custom design tokens */
+        --radius: 0.75rem;
+        --shadow-soft: 0 2px 8px -2px hsl(155 20% 15% / 0.08);
+        --shadow-medium: 0 4px 16px -4px hsl(155 20% 15% / 0.12);
+        --shadow-strong: 0 8px 24px -6px hsl(155 20% 15% / 0.16);
+        
+        /* Gradients */
+        --gradient-nature: linear-gradient(135deg, hsl(155 55% 35%), hsl(155 45% 50%));
+        --gradient-hero: linear-gradient(135deg, hsl(155 55% 35% / 0.95), hsl(175 50% 45% / 0.9));
+        --gradient-oriental: linear-gradient(135deg, hsl(30 80% 50% / 0.1), hsl(30 70% 92%));
+        --gradient-australis: linear-gradient(135deg, hsl(200 60% 50% / 0.1), hsl(200 50% 92%));
+        --gradient-wallacea: linear-gradient(135deg, hsl(340 65% 50% / 0.1), hsl(340 55% 92%));
+        
+        /* Animations */
+        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    .dark {
+        --background: 155 15% 8%;
+        --foreground: 0 0% 95%;
+        --primary: 155 50% 45%;
+        --primary-foreground: 155 20% 10%;
+        --secondary: 25 25% 35%;
+        --secondary-foreground: 0 0% 95%;
+        --accent: 175 45% 40%;
+        --accent-foreground: 0 0% 95%;
+        --muted: 155 15% 15%;
+        --muted-foreground: 0 0% 60%;
+        --card: 155 15% 10%;
+        --card-foreground: 0 0% 95%;
+        --popover: 155 15% 10%;
+        --popover-foreground: 0 0% 95%;
+        --border: 155 15% 20%;
+        --input: 155 15% 20%;
+        --ring: 155 50% 45%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+}
+
+@layer components {
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        @apply bg-muted;
+    }
+    ::-webkit-scrollbar-thumb {
+        @apply bg-primary rounded-full;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-primary/80;
+    }
+    
+    /* Smooth scroll behavior */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Selection color */
+    ::selection {
+        background: hsl(var(--primary) / 0.2);
+        color: hsl(var(--foreground));
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+    
+    .gradient-nature {
+        background: var(--gradient-nature);
+    }
+    
+    .gradient-hero {
+        background: var(--gradient-hero);
+    }
+    
+    .shadow-soft {
+        box-shadow: var(--shadow-soft);
+    }
+    
+    .shadow-medium {
+        box-shadow: var(--shadow-medium);
+    }
+    
+    .shadow-strong {
+        box-shadow: var(--shadow-strong);
+    }
+    
+    .transition-smooth {
+        transition: var(--transition-smooth);
+    }
+    
+    .transition-bounce {
+        transition: var(--transition-bounce);
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
